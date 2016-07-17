@@ -3,10 +3,10 @@ package kickstarter
 import (
 	"fmt"
 	"github.com/epic-glue/common-cli"
+	"github.com/epic-glue/common-cli/enum/item_type"
+	"github.com/epic-glue/common-cli/enum/service"
+	"github.com/epic-glue/common-cli/helpers"
 	"github.com/spf13/cast"
-	"github.com/yezooz/common/enum/item_type"
-	"github.com/yezooz/common/enum/service"
-	"github.com/yezooz/common/helpers"
 	"github.com/yezooz/null"
 	"time"
 )
@@ -54,7 +54,7 @@ func (item *Item) AsModelItem() *common_cli.Item {
 	return &common_cli.Item{
 		ID:        cast.ToString(item.ID),
 		CreatedAt: item.LaunchDate.Time,
-		ItemType:  item_type.KickstarterAuction,
+		Type:      item_type.Auction,
 		Service: &common_cli.Service{
 			Name: service.Kickstarter,
 		},
