@@ -75,10 +75,9 @@ func (item *Item) AsModelItem() *common_cli.Item {
 
 func (item *Item) buildExtras() map[string]string {
 	var (
-		goal         string
-		pledged      string
-		daysLeft     int
-		daysLeftLine string
+		goal     string
+		pledged  string
+		daysLeft int
 	)
 
 	if item.CurrencyTrailingCode {
@@ -89,17 +88,12 @@ func (item *Item) buildExtras() map[string]string {
 		pledged = fmt.Sprintf("%.2f %s", item.Pledged, item.Currency)
 	}
 
-	daysLeft = int(time.Since(item.EndDate.Time).Hours() / 24)
-	if daysLeft == 1 {
-		daysLeftLine = "1 day"
-	} else {
-		daysLeftLine = fmt.Sprintf("%d days", daysLeft)
-	}
+	daysLeft = int(item.EndDate.Time.Sub(time.Now()).Hours() / 24)
 
 	return map[string]string{
 		"goal":      goal,
 		"pledged":   pledged,
-		"days_left": daysLeftLine,
+		"days_left": cast.ToString(daysLeft),
 	}
 }
 
