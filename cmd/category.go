@@ -29,9 +29,6 @@ var categoryCmd = &cobra.Command{
 	Short: "Category name to fetch",
 	Long:  ``,
 	Run: func(cmd *cobra.Command, args []string) {
-		// TODO: use new Item model
-		// TODO: do not store here, just return JSON
-
 		if len(args) == 0 {
 			fmt.Println("Category name is required")
 			return

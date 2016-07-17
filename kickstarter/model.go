@@ -91,6 +91,7 @@ func (item *Item) buildExtras() map[string]string {
 	daysLeft = int(item.EndDate.Time.Sub(time.Now()).Hours() / 24)
 
 	return map[string]string{
+		"state":     item.State,
 		"goal":      goal,
 		"pledged":   pledged,
 		"days_left": cast.ToString(daysLeft),
