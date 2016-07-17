@@ -61,14 +61,13 @@ type Item struct {
 	} `json:"urls"`
 }
 
-func (item *Item) AsModelItem() *common_cli.Item {
+func (item *Item) ToModel() *common_cli.Item {
 	// TODO: links
 	// TODO: media
 
 	return &common_cli.Item{
-		ID:        cast.ToString(item.ID),
-		CreatedAt: item.LaunchDate.Time,
-		Type:      item_type.Auction,
+		ID:   cast.ToString(item.ID),
+		Type: item_type.Auction,
 		Service: &common_cli.Service{
 			Name: service.Kickstarter,
 		},
@@ -80,8 +79,9 @@ func (item *Item) AsModelItem() *common_cli.Item {
 		Links: &common_cli.Links{
 			Default: item.URLs.Web.Project,
 		},
-		IsPublic: true,
-		IsActive: true,
+		IsPublic:  true,
+		IsActive:  true,
+		CreatedAt: item.LaunchDate.Time,
 		//Points:   null.IntFrom(item.BackersCount),
 		Extras: item.buildExtras(),
 	}
