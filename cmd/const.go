@@ -16,13 +16,11 @@ package cmd
 
 const (
 	// category params
-	ParamRawOutput      = "raw"
-	ParamJSONOutput     = "json"
-	ParamOnlyPointNum   = "only-point-num"
-	ParamOnlyCommentNum = "only-comment-num"
-	ParamFirstItem      = "first"
-	ParamTopItems       = "top"
-	ParamBottomItems    = "bottom"
+	ParamRawOutput   = "raw"
+	ParamJSONOutput  = "json"
+	ParamFirstItem   = "first"
+	ParamTopItems    = "top"
+	ParamBottomItems = "bottom"
 
 	CategoryArt          = "art"
 	CategoryComics       = "comics"
