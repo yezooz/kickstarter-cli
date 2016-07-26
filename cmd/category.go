@@ -17,7 +17,7 @@ package cmd
 import (
 	"fmt"
 
-	"github.com/epic-glue/common-cli"
+	"github.com/epic-glue/common-cli/model"
 	"github.com/epic-glue/common-cli/output"
 	"github.com/epic-glue/kickstarter-cli/kickstarter"
 	"github.com/spf13/cobra"
@@ -53,7 +53,7 @@ var categoryCmd = &cobra.Command{
 		outputRaw, _ := cmd.PersistentFlags().GetBool(ParamRawOutput)
 		outputJSON, _ := cmd.PersistentFlags().GetBool(ParamJSONOutput)
 
-		items := make([]*common_cli.Item, 0)
+		items := make([]*model.Item, 0)
 
 		for i, item := range latestItems.Items {
 			if topResults > 0 && i >= topResults {

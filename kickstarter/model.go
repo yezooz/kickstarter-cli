@@ -16,10 +16,10 @@ package kickstarter
 
 import (
 	"fmt"
-	"github.com/epic-glue/common-cli"
 	"github.com/epic-glue/common-cli/enum/item_type"
 	"github.com/epic-glue/common-cli/enum/service"
 	"github.com/epic-glue/common-cli/helpers"
+	"github.com/epic-glue/common-cli/model"
 	"github.com/spf13/cast"
 	"github.com/yezooz/null"
 	"time"
@@ -61,22 +61,20 @@ type Item struct {
 	} `json:"urls"`
 }
 
-func (item *Item) ToModel() *common_cli.Item {
+func (item *Item) ToModel() *model.Item {
 	// TODO: links
 	// TODO: media
 
-	return &common_cli.Item{
-		ID:   cast.ToString(item.ID),
-		Type: item_type.Auction,
-		Service: &common_cli.Service{
-			Name: service.Kickstarter,
-		},
+	return &model.Item{
+		ID:          cast.ToString(item.ID),
+		Type:        item_type.Auction,
+		Service:     service.NewKickstarterService(),
 		Title:       null.StringFrom(item.Name),
 		Description: null.StringFrom(item.Description),
-		Author: &common_cli.Author{
+		Author: &model.Author{
 			Name: item.Creator.Name,
 		},
-		Links: &common_cli.Links{
+		Links: &model.Links{
 			Default: item.URLs.Web.Project,
 		},
 		IsPublic:  true,
