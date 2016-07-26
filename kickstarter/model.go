@@ -87,7 +87,7 @@ func (item *Item) ToModel() *common_cli.Item {
 	}
 }
 
-func (item *Item) buildExtras() map[string]string {
+func (item *Item) buildExtras() map[string]interface{} {
 	var (
 		goal     string
 		pledged  string
@@ -104,11 +104,11 @@ func (item *Item) buildExtras() map[string]string {
 
 	daysLeft = int(item.EndDate.Time.Sub(time.Now()).Hours() / 24)
 
-	return map[string]string{
+	return map[string]interface{}{
 		"state":     item.State,
 		"goal":      goal,
 		"pledged":   pledged,
-		"days_left": cast.ToString(daysLeft),
+		"days_left": daysLeft,
 	}
 }
 
