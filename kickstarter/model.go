@@ -61,10 +61,7 @@ type Item struct {
 	} `json:"urls"`
 }
 
-func (item *Item) ToModel() *model.Post {
-	// TODO: links
-	// TODO: media
-
+func (item Item) ToModel() *model.Post {
 	return &model.Post{
 		Id:          cast.ToString(item.Id),
 		Type:        item_type.Auction,
@@ -77,6 +74,7 @@ func (item *Item) ToModel() *model.Post {
 		Links: &model.Links{
 			Default: item.URLs.Web.Project,
 		},
+		Media:     item.buildMedia(),
 		IsPublic:  true,
 		IsActive:  true,
 		CreatedAt: &item.LaunchDate.Time,
@@ -84,7 +82,7 @@ func (item *Item) ToModel() *model.Post {
 	}
 }
 
-func (item *Item) buildExtras() map[string]interface{} {
+func (item Item) buildExtras() map[string]interface{} {
 	var (
 		goal     string
 		pledged  string
@@ -102,22 +100,58 @@ func (item *Item) buildExtras() map[string]interface{} {
 	daysLeft = int(item.EndDate.Time.Sub(time.Now()).Hours() / 24)
 
 	return map[string]interface{}{
-		"state":     item.State,
-		"goal":      goal,
-		"pledged":   pledged,
-		"days_left": daysLeft,
+		"state":       item.State,
+		"goal":        goal,
+		"pledged":     pledged,
+		"days_left":   daysLeft,
+		"launch_date": item.LaunchDate,
+		"end_date":    item.EndDate,
+	}
+}
+
+func (i Item) buildMedia() []*model.Media {
+	media := &model.Media{
+		Original: &model.Medium{
+			URL:    i.Photo.Full,
+			Width:  560,
+			Height: 315,
+		},
+		Large: &model.Medium{
+			URL:    i.Photo.Size1536x864,
+			Width:  1536,
+			Height: 864,
+		},
+		Medium: &model.Medium{
+			URL:    i.Photo.Size1024x576,
+			Width:  1024,
+			Height: 576,
+		},
+		Small: &model.Medium{
+			URL:    i.Photo.Medium,
+			Width:  266,
+			Height: 150,
+		},
+		Thumbnail: &model.Medium{
+			URL:    i.Photo.Thumbnail,
+			Width:  40,
+			Height: 22,
+		},
+	}
+
+	return []*model.Media{
+		media,
 	}
 }
 
 type Photo struct {
-	Full          string `json:"full,omitempty"`
-	Ed            string `json:"ed,omitempty"`
-	Medium        string `json:"med"`
-	Little        string `json:"little,omitempty"`
-	Small         string `json:"small"`
-	Thumbnail     string `json:"thumb"`
-	Size1024x1024 string `json:"1024x1024,omitempty"`
-	Size1536x1152 string `json:"1536x1152,omitempty"`
+	Full         string `json:"full,omitempty"`
+	Ed           string `json:"ed,omitempty"`
+	Medium       string `json:"med"`
+	Little       string `json:"little,omitempty"`
+	Small        string `json:"small"`
+	Thumbnail    string `json:"thumb"`
+	Size1024x576 string `json:"1024x576,omitempty"`
+	Size1536x864 string `json:"1536x864,omitempty"`
 }
 
 type Creator struct {
