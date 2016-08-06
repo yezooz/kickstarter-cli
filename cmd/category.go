@@ -53,7 +53,7 @@ var categoryCmd = &cobra.Command{
 		outputRaw, _ := cmd.PersistentFlags().GetBool(ParamRawOutput)
 		outputJSON, _ := cmd.PersistentFlags().GetBool(ParamJSONOutput)
 
-		items := make([]*model.Item, 0)
+		posts := make([]*model.Post, 0)
 
 		for i, item := range latestItems.Items {
 			if topResults > 0 && i >= topResults {
@@ -63,7 +63,7 @@ var categoryCmd = &cobra.Command{
 				continue
 			}
 
-			items = append(items, item.ToModel())
+			posts = append(posts, item.ToModel())
 
 			if onlyFirst {
 				break
@@ -78,9 +78,9 @@ var categoryCmd = &cobra.Command{
 		}
 
 		if out == nil {
-			fmt.Println(items)
+			fmt.Println(posts)
 		} else {
-			fmt.Println(out.Items(items))
+			fmt.Println(out.Posts(posts))
 		}
 	},
 }

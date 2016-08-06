@@ -30,7 +30,7 @@ type Items struct {
 }
 
 type Item struct {
-	ID                   int              `json:"id"`
+	Id                   int              `json:"id"`
 	Name                 string           `json:"name"`
 	Description          string           `json:"blurb"`
 	Goal                 float64          `json:"goal"`
@@ -61,12 +61,12 @@ type Item struct {
 	} `json:"urls"`
 }
 
-func (item *Item) ToModel() *model.Item {
+func (item *Item) ToModel() *model.Post {
 	// TODO: links
 	// TODO: media
 
-	return &model.Item{
-		ID:          cast.ToString(item.ID),
+	return &model.Post{
+		Id:          cast.ToString(item.Id),
 		Type:        item_type.Auction,
 		Service:     service.NewKickstarterService(),
 		Title:       null.StringFrom(item.Name),
@@ -79,9 +79,8 @@ func (item *Item) ToModel() *model.Item {
 		},
 		IsPublic:  true,
 		IsActive:  true,
-		CreatedAt: item.LaunchDate.Time,
-		//Points:   null.IntFrom(item.BackersCount),
-		Extras: item.buildExtras(),
+		CreatedAt: &item.LaunchDate.Time,
+		Extras:    item.buildExtras(),
 	}
 }
 
