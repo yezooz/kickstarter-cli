@@ -27,7 +27,13 @@ const (
 type FetchItems struct {
 }
 
-func (f FetchItems) fetch(category string, sort string) ([]byte, error) {
+func (f FetchItems) Category(category string) (*Items, error) {
+	log.Info(category)
+
+	return f.itemsByCategory(category)
+}
+
+func (f FetchItems) fetchJSON(category string, sort string) ([]byte, error) {
 	json := fetch.NewFetchJSON()
 
 	result, err := json.Get(BASE_URL + "&category_id=" + category + "&sort=" + sort)
@@ -54,7 +60,7 @@ func (f FetchItems) fetch(category string, sort string) ([]byte, error) {
 }
 
 func (f FetchItems) itemsByCategory(category string) (*Items, error) {
-	jsonResponse, err := f.fetch(category, "magic")
+	jsonResponse, err := f.fetchJSON(category, "magic")
 
 	if err != nil {
 		log.Error(err.Error())

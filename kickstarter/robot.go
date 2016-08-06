@@ -17,23 +17,18 @@ package kickstarter
 import (
 	"github.com/epic-glue/common-cli/robot"
 	"github.com/uber-go/zap"
-	"time"
 )
 
 var log = zap.NewJSON()
 
-// https://api.producthunt.com/v1/docs
+// https://github.com/markolson/kickscraper/issues/16#issuecomment-31409151
 
 type KickstarterRobot struct {
 	robot.CommonRobot
-
-	rate <-chan time.Time
 }
 
 func NewKickstarterRobot() *KickstarterRobot {
-	r := KickstarterRobot{
-		rate: time.Tick(time.Minute * 5),
-	}
+	r := KickstarterRobot{}
 
 	go r.Run()
 
@@ -41,9 +36,4 @@ func NewKickstarterRobot() *KickstarterRobot {
 }
 
 func (r *KickstarterRobot) Run() {
-	for {
-		<-r.rate
-
-		// do
-	}
 }
