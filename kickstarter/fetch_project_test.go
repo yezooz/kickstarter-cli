@@ -1,7 +1,8 @@
-package kickstarter
+package kickstarter_test
 
 import (
 	"github.com/PuerkitoBio/goquery"
+	"github.com/epic-glue/kickstarter-cli/kickstarter"
 	"github.com/spf13/cast"
 	"github.com/stretchr/testify/assert"
 	"os"
@@ -42,7 +43,7 @@ func TestProjectPageActiveRaising(t *testing.T) {
 
 	assert.Equal(t, 2790.0, pledged)
 	assert.Equal(t, 10000.0, goal)
-	assert.Equal(t, StateLive, state)
+	assert.Equal(t, kickstarter.StateLive, state)
 }
 
 func TestProjectPageActiveNotRaisedYet(t *testing.T) {
@@ -50,7 +51,7 @@ func TestProjectPageActiveNotRaisedYet(t *testing.T) {
 
 	assert.Equal(t, 0.0, pledged)
 	assert.Equal(t, 180000.0, goal)
-	assert.Equal(t, StateLive, state)
+	assert.Equal(t, kickstarter.StateLive, state)
 }
 
 func TestProjectPageActiveRaised(t *testing.T) {
@@ -58,7 +59,7 @@ func TestProjectPageActiveRaised(t *testing.T) {
 
 	assert.Equal(t, 142379.21, pledged)
 	assert.Equal(t, 30000.0, goal)
-	assert.Equal(t, StateLive, state)
+	assert.Equal(t, kickstarter.StateLive, state)
 }
 
 func TestProjectPageSuccessful(t *testing.T) {
@@ -66,7 +67,7 @@ func TestProjectPageSuccessful(t *testing.T) {
 
 	assert.Equal(t, 0.0, pledged)
 	assert.Equal(t, 0.0, goal)
-	assert.Equal(t, StateSuccessful, state)
+	assert.Equal(t, kickstarter.StateSuccessful, state)
 }
 
 func TestProjectPageFailed(t *testing.T) {
@@ -74,5 +75,5 @@ func TestProjectPageFailed(t *testing.T) {
 
 	assert.Equal(t, 0.0, pledged)
 	assert.Equal(t, 2000.0, goal)
-	assert.Equal(t, StateFailed, state)
+	assert.Equal(t, kickstarter.StateFailed, state)
 }
