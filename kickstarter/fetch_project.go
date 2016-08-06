@@ -27,7 +27,7 @@ func (f FetchItems) itemByUrl(url string) (*Item, error) {
 		state, _ = s.Attr("data-project-state")
 	})
 
-	return Item{
+	return &Item{
 		Goal:    cast.ToFloat64(goal),
 		Pledged: cast.ToFloat64(pledged),
 		State:   state,
