@@ -74,7 +74,7 @@ var categoryCmd = &cobra.Command{
 		if outputRaw {
 			out = output.NewRawOutput()
 		} else if outputJSON {
-			out = output.NewJSONOuput()
+			out = output.NewJSONOutput()
 		}
 
 		if out == nil {
