@@ -25,7 +25,7 @@ import (
 
 var cfgFile string
 
-var log = zap.NewJSON()
+var log = zap.New(zap.NewJSONEncoder(zap.NoTime()))
 
 // This represents the base command when called without any subcommands
 var RootCmd = &cobra.Command{

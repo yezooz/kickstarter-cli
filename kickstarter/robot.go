@@ -19,7 +19,7 @@ import (
 	"github.com/uber-go/zap"
 )
 
-var log = zap.NewJSON()
+var log = zap.New(zap.NewJSONEncoder(zap.NoTime()))
 
 // https://github.com/markolson/kickscraper/issues/16#issuecomment-31409151
 
