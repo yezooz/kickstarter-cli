@@ -2,8 +2,7 @@ package kickstarter
 
 import (
 	"encoding/json"
-	"errors"
-	"github.com/epic-glue/common-cli/fetch"
+	"github.com/epic-glue/self-limit"
 )
 
 const (
@@ -20,29 +19,11 @@ func (f FetchItems) Category(category string) (*Items, error) {
 }
 
 func (f FetchItems) fetchJSON(category string, sort string) ([]byte, error) {
-	json := fetch.NewFetchJSON()
+	req := self_limit.NewGetRequest(BASE_URL + "&category_id=" + category + "&sort=" + sort)
+	client := self_limit.NewClient()
+	resp := client.Run(req)
 
-	result, err := json.Get(BASE_URL + "&category_id=" + category + "&sort=" + sort)
-
-	if err != nil {
-		log.Error(err.Error())
-		return nil, err
-	}
-
-	var data interface{} = result.Response
-	var jsonResponse []byte
-
-	switch data.(type) {
-	case string:
-		jsonResponse = []byte(data.(string))
-	case []byte:
-		jsonResponse = data.([]byte)
-	default:
-		log.Error("UNKNOWN TYPE")
-		return nil, errors.New("Failed to parse response")
-	}
-
-	return jsonResponse, nil
+	return resp.Data, resp.Error
 }
 
 func (f FetchItems) itemsByCategory(category string) (*Items, error) {

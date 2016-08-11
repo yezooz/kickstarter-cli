@@ -2,9 +2,9 @@ package kickstarter
 
 import (
 	"fmt"
-	"github.com/epic-glue/common-cli/enum/item_type"
-	"github.com/epic-glue/common-cli/enum/service"
 	"github.com/epic-glue/common-cli/helpers"
+	"github.com/epic-glue/common-cli/helpers/enum/item_type"
+	"github.com/epic-glue/common-cli/helpers/enum/service"
 	"github.com/epic-glue/common-cli/model"
 	"github.com/spf13/cast"
 	"github.com/yezooz/null"
