@@ -6,6 +6,7 @@ import (
 )
 
 func (f FetchItems) itemByUrl(url string) (*Item, error) {
+	// TODO: use self_control
 	doc, err := goquery.NewDocument(url)
 	if err != nil {
 		log.Fatal(err.Error())

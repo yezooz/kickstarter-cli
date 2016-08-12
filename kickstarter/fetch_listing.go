@@ -2,7 +2,9 @@ package kickstarter
 
 import (
 	"encoding/json"
-	"github.com/epic-glue/self-limit"
+	"github.com/epic-glue/self-control"
+	"io/ioutil"
+	"net/http"
 )
 
 const (
@@ -19,11 +21,32 @@ func (f FetchItems) Category(category string) (*Items, error) {
 }
 
 func (f FetchItems) fetchJSON(category string, sort string) ([]byte, error) {
-	req := self_limit.NewGetRequest(BASE_URL + "&category_id=" + category + "&sort=" + sort)
-	client := self_limit.NewClient()
-	resp := client.Run(req)
+	client := http.Client{
+		Transport: &self_control.Transport{
+			EnableLogging: true,
+		},
+	}
 
-	return resp.Data, resp.Error
+	req, err := http.NewRequest(http.MethodGet, BASE_URL+"&category_id="+category+"&sort="+sort, nil)
+	if err != nil {
+		log.Error(err.Error())
+		return nil, err
+	}
+
+	resp, err := client.Do(req)
+	if err != nil {
+		log.Error(err.Error())
+		return nil, err
+	}
+
+	defer resp.Body.Close()
+	body, err := ioutil.ReadAll(resp.Body)
+	if err != nil {
+		log.Error(err.Error())
+		return nil, err
+	}
+
+	return body, err
 }
 
 func (f FetchItems) itemsByCategory(category string) (*Items, error) {
