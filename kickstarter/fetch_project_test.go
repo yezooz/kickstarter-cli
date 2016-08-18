@@ -1,79 +1,73 @@
 package kickstarter_test
 
 import (
-	"github.com/PuerkitoBio/goquery"
 	"github.com/epic-glue/kickstarter-cli/kickstarter"
-	"github.com/spf13/cast"
+	"github.com/epic-glue/self-control"
 	"github.com/stretchr/testify/assert"
-	"os"
+	"io/ioutil"
+	"net/http"
 	"testing"
 )
 
-func testProjectPage(t *testing.T, filename string) (float64, float64, string) {
-	projectFile, err := os.Open("./test_data/" + filename)
+func testProjectPage(t *testing.T, filename string) *kickstarter.Item {
+	responseJSON, err := ioutil.ReadFile("../test/" + filename)
 	if err != nil {
 		t.Fatal(err)
 	}
 
-	doc, err := goquery.NewDocumentFromReader(projectFile)
+	robot := &kickstarter.KickstarterRobot{
+		Client: self_control.FakeHttpClient(
+			http.StatusOK,
+			map[string]string{},
+			string(responseJSON),
+		),
+	}
+
+	post, err := robot.Project("http://www.kickstarter.com/projects/1960349413/unfair?ref=category_popular")
+
 	if err != nil {
 		t.Fatal(err)
 	}
 
-	var (
-		goal    string
-		pledged string
-		state   string
-	)
-
-	doc.Find("div[data-goal]").Each(func(i int, s *goquery.Selection) {
-		goal, _ = s.Attr("data-goal")
-		pledged, _ = s.Attr("data-pledged")
-	})
-
-	doc.Find("section[data-project-state]").Each(func(i int, s *goquery.Selection) {
-		state, _ = s.Attr("data-project-state")
-	})
-
-	return cast.ToFloat64(goal), cast.ToFloat64(pledged), state
+	return post
 }
 
 func TestProjectPageActiveRaising(t *testing.T) {
-	goal, pledged, state := testProjectPage(t, "project_active_raising.html")
+	item := testProjectPage(t, "project_active_raising.html")
 
-	assert.Equal(t, 2790.0, pledged)
-	assert.Equal(t, 10000.0, goal)
-	assert.Equal(t, kickstarter.StateLive, state)
+	assert.Equal(t, 2790.0, item.Pledged)
+	assert.Equal(t, 10000.0, item.Goal)
+	assert.Equal(t, kickstarter.StateLive, item.State)
 }
 
 func TestProjectPageActiveNotRaisedYet(t *testing.T) {
-	goal, pledged, state := testProjectPage(t, "project_active_not_raised.html")
+	item := testProjectPage(t, "project_active_not_raised.html")
 
-	assert.Equal(t, 0.0, pledged)
-	assert.Equal(t, 180000.0, goal)
-	assert.Equal(t, kickstarter.StateLive, state)
+	assert.Equal(t, 0.0, item.Pledged)
+	assert.Equal(t, 180000.0, item.Goal)
+	assert.Equal(t, kickstarter.StateLive, item.State)
 }
 
 func TestProjectPageActiveRaised(t *testing.T) {
-	goal, pledged, state := testProjectPage(t, "project_active_raised.html")
+	item := testProjectPage(t, "project_active_raised.html")
 
-	assert.Equal(t, 142379.21, pledged)
-	assert.Equal(t, 30000.0, goal)
-	assert.Equal(t, kickstarter.StateLive, state)
+	assert.Equal(t, 142379.21, item.Pledged)
+	assert.Equal(t, 30000.0, item.Goal)
+	assert.Equal(t, kickstarter.StateLive, item.State)
 }
 
 func TestProjectPageSuccessful(t *testing.T) {
-	goal, pledged, state := testProjectPage(t, "project_successful.html")
+	item := testProjectPage(t, "project_successful.html")
 
-	assert.Equal(t, 0.0, pledged)
-	assert.Equal(t, 0.0, goal)
-	assert.Equal(t, kickstarter.StateSuccessful, state)
+	assert.Equal(t, 0.0, item.Pledged)
+	assert.Equal(t, 0.0, item.Goal)
+	assert.Equal(t, kickstarter.StateSuccessful, item.State)
 }
 
 func TestProjectPageFailed(t *testing.T) {
-	goal, pledged, state := testProjectPage(t, "project_failed.html")
+	item := testProjectPage(t, "project_failed.html")
 
-	assert.Equal(t, 0.0, pledged)
-	assert.Equal(t, 2000.0, goal)
-	assert.Equal(t, kickstarter.StateFailed, state)
+	assert.Equal(t, 0.0, item.Pledged)
+	assert.Equal(t, 2000.0, item.Goal)
+	assert.Equal(t, kickstarter.StateFailed, item.State)
 }

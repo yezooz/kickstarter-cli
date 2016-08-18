@@ -2,55 +2,28 @@ package kickstarter
 
 import (
 	"encoding/json"
-	"github.com/epic-glue/self-control"
-	"io/ioutil"
+	"github.com/epic-glue/common-cli/helpers"
 	"net/http"
 )
 
-const (
-	BASE_URL string = "http://www.kickstarter.com/discover/advanced?format=json"
-)
-
-type FetchItems struct {
-}
-
-func (f FetchItems) Category(category string) (*Items, error) {
-	log.Info(category)
-
-	return f.itemsByCategory(category)
-}
-
-func (f FetchItems) fetchJSON(category string, sort string) ([]byte, error) {
-	client := http.Client{
-		Transport: &self_control.Transport{
-			EnableLogging: true,
-		},
-	}
-
-	req, err := http.NewRequest(http.MethodGet, BASE_URL+"&category_id="+category+"&sort="+sort, nil)
+func (k *KickstarterRobot) getByEndpoint(endpoint string) ([]byte, error) {
+	req, err := http.NewRequest(http.MethodGet, BASE_URL+endpoint, nil)
 	if err != nil {
 		log.Error(err.Error())
 		return nil, err
 	}
 
-	resp, err := client.Do(req)
+	jsonResponse, err := helpers.DoAndReadResponse(k.Client, req)
 	if err != nil {
 		log.Error(err.Error())
 		return nil, err
 	}
 
-	defer resp.Body.Close()
-	body, err := ioutil.ReadAll(resp.Body)
-	if err != nil {
-		log.Error(err.Error())
-		return nil, err
-	}
-
-	return body, err
+	return jsonResponse, nil
 }
 
-func (f FetchItems) itemsByCategory(category string) (*Items, error) {
-	jsonResponse, err := f.fetchJSON(category, "magic")
+func (k *KickstarterRobot) itemsByCategory(category string, sort string) (*Items, error) {
+	jsonResponse, err := k.getByEndpoint("&category_id=" + category + "&sort=" + sort)
 
 	if err != nil {
 		log.Error(err.Error())

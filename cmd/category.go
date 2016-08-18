@@ -16,21 +16,22 @@ var categoryCmd = &cobra.Command{
 	Long:  ``,
 	Run: func(cmd *cobra.Command, args []string) {
 		if len(args) == 0 {
-			fmt.Println("Category name is required")
+			log.Error("Category name is required")
 			return
 		}
 
 		categoryName := args[0]
 
 		if !isCategoryValid(categoryName) {
-			fmt.Println(categoryName + " is not a valid category name")
+			log.Error(categoryName + " is not a valid category name")
 			return
 		}
 
-		f := kickstarter.FetchItems{}
-		latestItems, err := f.Category(categoryName)
+		f := kickstarter.NewKickstarterRobot()
+		latestItems, err := f.Category(categoryName, kickstarter.SortByMagic)
 		if err != nil {
 			log.Error(err.Error())
+			return
 		}
 
 		onlyFirst, _ := cmd.PersistentFlags().GetBool(ParamFirstItem)

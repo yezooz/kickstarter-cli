@@ -3,11 +3,23 @@ package kickstarter
 import (
 	"github.com/PuerkitoBio/goquery"
 	"github.com/spf13/cast"
+	"net/http"
 )
 
-func (f FetchItems) itemByUrl(url string) (*Item, error) {
-	// TODO: use self_control
-	doc, err := goquery.NewDocument(url)
+func (k *KickstarterRobot) itemByUrl(url string) (*Item, error) {
+	req, err := http.NewRequest(http.MethodGet, url, nil)
+	if err != nil {
+		log.Error(err.Error())
+		return nil, err
+	}
+
+	res, err := k.Client.Do(req)
+	if err != nil {
+		log.Error(err.Error())
+		return nil, err
+	}
+
+	doc, err := goquery.NewDocumentFromResponse(res)
 	if err != nil {
 		log.Fatal(err.Error())
 		return nil, err

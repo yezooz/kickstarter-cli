@@ -11,6 +11,8 @@ import (
 	"time"
 )
 
+// https://github.com/markolson/kickscraper/issues/16#issuecomment-31409151
+
 type Items struct {
 	Items []Item `json:"projects"`
 }

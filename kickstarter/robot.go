@@ -1,23 +1,40 @@
 package kickstarter
 
 import (
+	"github.com/epic-glue/common-cli/robot"
+	"github.com/epic-glue/self-control"
 	"github.com/uber-go/zap"
+	"net/http"
+)
+
+const (
+	BASE_URL string = "http://www.kickstarter.com/discover/advanced?format=json"
 )
 
 var log = zap.New(zap.NewJSONEncoder(zap.NoTime()))
 
-// https://github.com/markolson/kickscraper/issues/16#issuecomment-31409151
-
 type KickstarterRobot struct {
+	robot.CommonRobot
+
+	Client *http.Client
 }
 
 func NewKickstarterRobot() *KickstarterRobot {
-	r := KickstarterRobot{}
+	k := KickstarterRobot{
+		Client: &http.Client{
+			Transport: &self_control.Transport{
+				EnableLogging: true,
+			},
+		},
+	}
 
-	go r.Run()
-
-	return &r
+	return &k
 }
 
-func (r *KickstarterRobot) Run() {
+func (k *KickstarterRobot) Category(category string, sort string) (*Items, error) {
+	return k.itemsByCategory(category, sort)
+}
+
+func (k *KickstarterRobot) Project(url string) (*Item, error) {
+	return k.itemByUrl(url)
 }
