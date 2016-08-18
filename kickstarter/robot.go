@@ -8,7 +8,7 @@ import (
 )
 
 const (
-	BASE_URL string = "http://www.kickstarter.com/discover/advanced?format=json"
+	BASE_URL string = "https://www.kickstarter.com/discover/advanced?format=json"
 )
 
 var log = zap.New(zap.NewJSONEncoder(zap.NoTime()))
