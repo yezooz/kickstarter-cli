@@ -1,8 +1,8 @@
 package kickstarter_test
 
 import (
-	"github.com/epic-glue/kickstarter-cli/kickstarter"
-	"github.com/epic-glue/self-control"
+	"gitlab.com/epicglue/kickstarter-cli/kickstarter"
+	"gitlab.com/epicglue/self-control"
 	"github.com/stretchr/testify/assert"
 	"io/ioutil"
 	"net/http"

@@ -2,7 +2,7 @@ package kickstarter
 
 import (
 	"encoding/json"
-	"github.com/epic-glue/common-cli/helpers"
+	"gitlab.com/epicglue/common-cli/helpers"
 	"net/http"
 )
 

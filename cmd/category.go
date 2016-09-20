@@ -3,9 +3,9 @@ package cmd
 import (
 	"fmt"
 
-	"github.com/epic-glue/common-cli/model"
-	"github.com/epic-glue/common-cli/output"
-	"github.com/epic-glue/kickstarter-cli/kickstarter"
+	"gitlab.com/epicglue/common-cli/model"
+	"gitlab.com/epicglue/common-cli/output"
+	"gitlab.com/epicglue/kickstarter-cli/kickstarter"
 	"github.com/spf13/cobra"
 )
 

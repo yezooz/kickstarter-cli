@@ -1,8 +1,8 @@
 package kickstarter
 
 import (
-	"github.com/epic-glue/common-cli/robot"
-	"github.com/epic-glue/self-control"
+	"gitlab.com/epicglue/common-cli/robot"
+	"gitlab.com/epicglue/self-control"
 	"github.com/uber-go/zap"
 	"net/http"
 )
